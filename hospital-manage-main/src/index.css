@@ -1,0 +1,308 @@
+/* ===========================
+   GLOBAL RESET & VARIABLES
+   Violet / Indigo Clinical Precision Palette
+   =========================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Violet / indigo accent palette */
+  --primary: #8B5CF6;
+  --primary-dark: #6D28D9;
+  --primary-light: #A78BFA;
+  --secondary: #6366F1;
+  --accent: #C4B5FD;
+
+  /* Backgrounds */
+  --bg: #f6f5fb;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --bg-glass: rgba(255, 255, 255, 0.35);
+
+  /* Text */
+  --text: #1a1a2e;
+  --text-secondary: #555;
+  --text-light: #76768c;
+  --white: #ffffff;
+  --on-primary: #ffffff;
+
+  /* Semantic Status Colors */
+  --success: #16a34a;
+  --danger: #dc3545;
+  --warning: #d97706;
+
+  /* Borders & Shadows */
+  --border: #e8e6f4;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 8px 30px rgba(139, 92, 246, 0.14);
+  --shadow-glow: 0 0 24px rgba(139, 92, 246, 0.18);
+
+  /* Gradients */
+  --gradient: linear-gradient(135deg, #8B5CF6, #6366F1);
+  --gradient-hero: linear-gradient(160deg, #1a1a2e 0%, #2d2d44 40%, #6D28D9 200%);
+  --gradient-glow: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.04));
+
+  /* Radii & Spacing */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --space-sm: 12px;
+  --space-md: 24px;
+  --space-lg: 48px;
+
+  /* Transitions */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --primary: #A78BFA;
+  --primary-dark: #8B5CF6;
+  --primary-light: #C4B5FD;
+  --secondary: #818CF8;
+  --accent: #DDD6FE;
+  --bg: #0d0c18;
+  --bg-card: rgba(22, 19, 38, 0.95);
+  --bg-glass: rgba(22, 19, 38, 0.5);
+  --text: #e8eaf0;
+  --text-secondary: #b8b8d0;
+  --text-light: #8a8aa6;
+  --white: #ffffff;
+  --on-primary: #ffffff;
+  --border: #2b2545;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 8px 30px rgba(139, 92, 246, 0.16);
+  --shadow-glow: 0 0 24px rgba(139, 92, 246, 0.16);
+  --gradient: linear-gradient(135deg, #8B5CF6, #6366F1);
+  --gradient-hero: linear-gradient(160deg, #0d0c18 0%, #1a1730 40%, #2e1a45 200%);
+  --gradient-glow: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.05));
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'DM Sans', 'Poppins', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Accessible focus ring for keyboard navigation */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 18px;
+  background: var(--primary-dark);
+  color: var(--on-primary);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ===========================
+   CONTAINER & SECTION TITLE (Mobile-first)
+   =========================== */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.section-title h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.section-title p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.section-title .underline {
+  width: 60px;
+  height: 4px;
+  background: var(--gradient);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+
+/* ===========================
+   BUTTONS — Violet Gradient
+   =========================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--gradient);
+  color: var(--on-primary);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(139, 92, 246, 0.35);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.25);
+}
+
+.btn-danger {
+  background: rgba(220, 53, 69, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: var(--on-primary);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+/* ===========================
+   KEYFRAME ANIMATIONS
+   =========================== */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   RESPONSIVE (Mobile-first min-width)
+   =========================== */
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .section-title {
+    margin-bottom: 50px;
+  }
+
+  .section-title h2 {
+    font-size: 2.2rem;
+  }
+
+  .section-title p {
+    font-size: 1.05rem;
+  }
+
+  .btn {
+    padding: 14px 34px;
+  }
+
+  .btn-sm {
+    padding: 8px 18px;
+  }
+}

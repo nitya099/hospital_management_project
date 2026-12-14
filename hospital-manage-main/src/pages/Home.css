@@ -1,0 +1,497 @@
+/* ===========================
+   HERO — Dark + Violet Accent
+   =========================== */
+
+.hero {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 130px 0 70px;
+}
+
+.hero-bg-scroll {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-bg-static {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(35%) brightness(0.55) saturate(1.1);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(160deg, rgba(26, 26, 46, 0.88) 0%, rgba(45, 45, 68, 0.85) 45%, rgba(109, 40, 217, 0.7) 100%),
+    radial-gradient(ellipse at 70% 20%, rgba(139, 92, 246, 0.18) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+
+
+.hero-text {
+  max-width: 680px;
+  animation: fade-in-up 0.8s ease-out;
+}
+
+.hero-greeting {
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+
+.hero-text h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -0.03em;
+}
+
+.highlight {
+  background: linear-gradient(135deg, #8B5CF6, #C4B5FD);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-desc {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.1rem;
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+/* Feature pills */
+.hero-features {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 38px;
+  flex-wrap: wrap;
+}
+
+.hero-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+
+.hero-feature span {
+  font-size: 1.8rem;
+}
+
+.hero-feature strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hero-feature p {
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.hero-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+/* ===========================
+   HERO PREVIEW — Glowing floating dashboard card
+   =========================== */
+
+.hero-preview {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 0 0 auto;
+}
+
+.hero-preview-glow {
+  position: absolute;
+  inset: -30px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.55), transparent 70%);
+  filter: blur(50px);
+  z-index: -1;
+  border-radius: 32px;
+  pointer-events: none;
+}
+
+.hero-preview-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.hero-preview-topbar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hp-dot { width: 9px; height: 9px; border-radius: 50%; }
+.hp-dot-red { background: #ef4444; }
+.hp-dot-yellow { background: #f59e0b; }
+.hp-dot-green { background: #22c55e; }
+
+.hero-preview-title {
+  margin-left: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.hero-preview-body { padding: 20px 22px 22px; }
+
+.hp-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hp-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.hp-name { font-weight: 700; font-size: 0.95rem; color: #fff; }
+.hp-id { font-size: 0.72rem; color: rgba(255, 255, 255, 0.5); }
+
+.hp-ring {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.hp-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.hp-ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.15); stroke-width: 6; }
+.hp-ring-fill { fill: none; stroke: var(--primary-light); stroke-width: 6; stroke-linecap: round; }
+
+.hp-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hp-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hp-metric {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.hp-metric-label {
+  display: block;
+  font-size: 0.62rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 4px;
+}
+
+.hp-metric-value { display: block; font-size: 0.85rem; font-weight: 700; color: #fff; }
+
+.hp-appointment {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 640px) {
+  .hero-preview { max-width: 100%; margin: 32px 0 0; }
+  .hp-metrics { grid-template-columns: 1fr; }
+}
+
+/* ===========================
+   STATS — Violet Glow Cards
+   =========================== */
+
+.stats-section {
+  padding: 80px 0;
+  margin-top: -60px;
+  position: relative;
+  z-index: 2;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 36px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(139, 92, 246, 0.15);
+}
+
+.stat-icon {
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-glow);
+  border-radius: 14px;
+}
+
+.stat-number {
+  font-size: 2.4rem;
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 5px;
+}
+
+.stat-card p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+/* ===========================
+   SERVICES
+   =========================== */
+
+.services-section {
+  padding: 80px 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(139, 92, 246, 0.12);
+}
+
+.service-icon {
+  font-size: 2.8rem;
+  margin-bottom: 18px;
+}
+
+.service-card h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.service-card p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ===========================
+   DOCTORS
+   =========================== */
+
+.doctors-section {
+  padding: 80px 0;
+  background: var(--gradient-glow);
+}
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.section-cta {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* ===========================
+   CTA — White Card
+   =========================== */
+
+.cta-section {
+  padding: 80px 0;
+}
+
+.cta-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 60px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.cta-content:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.cta-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.cta-content h2 {
+  font-size: 1.8rem;
+  color: var(--text);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.cta-content p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 30px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-preview { margin: 40px auto 0; }
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 110px 0 60px; }
+  .hero-text h1 { font-size: 2.4rem; }
+  .hero-features { flex-direction: column; gap: 15px; }
+  .hero-buttons { justify-content: center; }
+
+  .doctors-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .services-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+
+  .cta-content { padding: 40px 20px; }
+  .cta-content h2 { font-size: 1.4rem; }
+}
+/* Keep hospital background limited to Home hero */
+.home .hero-bg-scroll {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home .hero-bg-static {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home .hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.home .hero-content {
+  position: relative;
+  z-index: 2;
+}

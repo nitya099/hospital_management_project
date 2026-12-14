@@ -1,0 +1,1 @@
+import{j as e}from"./index-eB2e8L3F.js";import{H as a}from"./heroImages-BJRuVtAd.js";const t=()=>e.jsxs(e.Fragment,{children:[e.jsx("div",{className:"page-header-bg",children:e.jsx("img",{src:a,alt:"",className:"hero-bg-static"})}),e.jsx("div",{className:"page-header-overlay"})]});export{t as P};
